@@ -12,6 +12,9 @@ const BIRTHDAY_MELODY = [
   [523, 250], [523, 250], [494, 500], [392, 500], [440, 500], [392, 1000],
 ]
 
+const FONT_URL = publicAsset('/assets/rainyhearts.ttf')
+const FONT_FACE_CSS = `@font-face { font-family: 'RainyHearts'; src: url('${FONT_URL}') format('truetype'); font-display: swap; }`
+
 const wait = (milliseconds) => new Promise((resolve) => window.setTimeout(resolve, milliseconds))
 
 const playTone = (audioContext, frequency, duration) => {
@@ -73,10 +76,11 @@ const Home = () => {
 
   return (
     <main className="birthday-home">
+      <style>{FONT_FACE_CSS}</style>
       <section className="birthday-card" aria-labelledby="birthday-title">
         <p className="birthday-date">{person.birthday}</p>
         <h1 id="birthday-title">Happy Birthday, {person.name}!</h1>
-        <p className="birthday-subtitle">A little pink cake, a birthday song, and a few surprises just for you.</p>
+        <p className="birthday-subtitle">A little Gotham cake, a birthday song, and a few surprises just for you.</p>
 
         <div className="cake-stage">
           <img

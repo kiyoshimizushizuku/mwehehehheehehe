@@ -12,3 +12,5 @@ build/
 *.elf
 *.hex
 *.map
+patch.mjs
+cakes/
